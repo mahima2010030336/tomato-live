@@ -1,5 +1,5 @@
 """Grounded support: facts come from the database through a tool."""
-import math, os, re, time
+import logging, math, os, re, time
 import httpx
 from .core import one
 from .dispatch import position
@@ -53,31 +53,42 @@ def template(f):
 async def answer(question, o):
     facts = get_order(o)
     reply = {"answer": template(facts), "source": "rules", **facts}
-    key = os.getenv("ANTHROPIC_API_KEY")
+    key = os.getenv("GEMINI_API_KEY")
     if not key:
         return reply
-    body = {"model": os.getenv("LLM_MODEL", "claude-haiku-5-5"), "max_tokens": 1000,
-            "system": "You are food-delivery support. Use only tool data. Never guess a status.",
-            "tools": [{"name": "get_order", "description": "Live facts for the customer's order",
-                       "input_schema": {"type": "object", "properties": {}}}],
-            "tool_choice": {"type": "tool", "name": "get_order"},
-            "messages": [{"role": "user", "content": question}]}
-    headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
+    model = os.getenv("LLM_MODEL", "gemini-3.8-flash")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = {
+        "systemInstruction": {"parts": [{"text":
+            "You are food-delivery support. Use only the tool data. Give the status exactly once, "
+            "do not mention any other order stage, and explain delay_reason in plain words."}]},
+        "contents": [{"role": "user", "parts": [{"text": question}]}],
+        "tools": [{"functionDeclarations": [{"name": "get_order",
+                   "description": "Live facts for the customer's order"}]}],
+        "toolConfig": {"functionCallingConfig": {"mode": "ANY"}},
+        "generationConfig": {"thinkingConfig": {"thinkingLevel": "low"}},
+    }
     try:
-        async with httpx.AsyncClient(timeout=15) as c:
+        async with httpx.AsyncClient(timeout=20, headers={"x-goog-api-key": key}) as c:
             async def call():
-                res = await c.post("https://api.anthropic.com/v1/messages", json=body, headers=headers)
+                res = await c.post(url, json=body)
+                if res.status_code >= 400:
+                    logging.warning("gemini %s: %s", res.status_code, res.text[:300])
                 res.raise_for_status()
-                return res.json()["content"]
+                return res.json()["candidates"][0]["content"]
             first = await call()
-            use = next(b for b in first if b["type"] == "tool_use")
-            body["messages"] += [{"role": "assistant", "content": first}, {"role": "user", "content": [
-                {"type": "tool_result", "tool_use_id": use["id"], "content": str(facts)}]}]
-            body["tool_choice"] = {"type": "none"}
-            text = " ".join(b["text"] for b in await call() if b["type"] == "text")
-        # guard: reject text naming any status other than the real one
+            use = next(p["functionCall"] for p in first["parts"] if "functionCall" in p)
+            result = {"name": use["name"], "response": facts}
+            if "id" in use:
+                result["id"] = use["id"]
+            body["contents"] += [first, {"role": "user", "parts": [{"functionResponse": result}]}]
+            body["toolConfig"] = {"functionCallingConfig": {"mode": "NONE"}}
+            last = await call()
+        text = " ".join(p["text"] for p in last["parts"] if "text" in p and not p.get("thought"))
         if text and not invented_status(text, facts["status"]):
             reply.update(answer=text, source="llm")
+        else:
+            logging.warning("gemini answer rejected: %r", text)
     except Exception:
-        pass    # fall back to the rule-based answer
+        logging.exception("gemini call failed, using rules")
     return reply
