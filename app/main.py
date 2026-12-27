@@ -9,8 +9,16 @@ from starlette.exceptions import HTTPException as StarletteError
 from .core import db, r, tx, one, new_id, need, token, hash_pw, check_pw, WEBHOOK_SECRET
 from . import dispatch as d, support
 
+def seed_demo():
+    """Demo logins, recreated on every start because the database can reset."""
+    if os.getenv("EVAL_HOOKS") != "1": return
+    for role in ("customer", "restaurant", "rider", "admin"):
+        db.execute("INSERT OR IGNORE INTO users(id,role,email,pw,lat,lng) VALUES(?,?,?,?,17.45,78.35)",
+                   (f"demo-{role}", role, f"{role}@demo.tomato", hash_pw("TomatoDemo123")))
+
 @asynccontextmanager
 async def lifespan(app):
+    seed_demo()
     task = asyncio.create_task(d.worker()) if os.getenv("WORKER", "1") == "1" else None
     yield
     if task: task.cancel()

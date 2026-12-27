@@ -1,35 +1,54 @@
-# Tomato Live: order dispatch and live tracking
+# Tomato Live
 
-FastAPI, SQLite (WAL) for durable state, Redis for GEO, the dispatch queue and rate limits. API docs at `/docs`.
+Order dispatch and live tracking backend (FastAPI, SQLite, Redis).
 
-## Run
+- Live: https://tomato-live-nd0r.onrender.com
+- API docs: https://tomato-live-nd0r.onrender.com/docs
+- Design: [ARCHITECTURE.md](ARCHITECTURE.md)
+
+## Setup
+    python3 -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
-    EVAL_HOOKS=1 uvicorn app.main:app
-    pytest -q
-    python simulate.py http://localhost:8000
+    cp .env.example .env
+    set -a; source .env; set +a
+    uvicorn app.main:app
 
-## Environment
-| Name | Purpose |
+Tests: `pytest -q`. Load simulator: `python simulate.py http://localhost:8000`.
+
+## Test logins
+`POST /api/auth/login` returns a JWT. Seeded when `EVAL_HOOKS=1`. Demo use only.
+
+| Role | Email | Password |
+|---|---|---|
+| customer | customer@demo.tomato | TomatoDemo123 |
+| restaurant | restaurant@demo.tomato | TomatoDemo123 |
+| rider | rider@demo.tomato | TomatoDemo123 |
+| admin | admin@demo.tomato | TomatoDemo123 |
+
+Restaurant id: `demo-restaurant`. Rider id: `demo-rider` (send a location ping to go online).
+
+## Tracking
+SSE: `GET /api/orders/:id/track` with a Bearer header or `?token=`.
+
+## Feature status
+| Item | Status |
 |---|---|
-| EVAL_HOOKS=1 | enables `/api/eval/actors` |
-| WEBHOOK_SECRET | `whsec_aiopen_r2_test` |
-| JWT_SECRET | long random string (required in production) |
-| REDIS_URL | real Redis; without it an in-process fake is used |
-| ADMIN_KEY | needed to register an admin |
-| GEMINI_API_KEY | optional; without it support answers come from rules |
-| DB_PATH, RADIUS_KM | optional |
+| M1 auth and roles | Done |
+| M2 state machine, idempotency | Done |
+| M3 rider locations, offline after 60 s | Done (Redis GEO) |
+| M4 dispatch with 30 s offers | Done |
+| M5 live tracking and ETA | Done (straight-line distance estimate) |
+| M6 signed payment webhook | Done |
+| M7 AI support | Done (Gemini tool call, rule fallback); delay reasons at `/api/admin/delays` |
+| G1 race tests | Done |
+| G2 simulator | Done |
+| Rate limiting | Partial: auth and support only |
+| Route batching, surge | Not done |
 
-## Design
-- Flow: `READY` puts the order on a delayed queue (Redis sorted set); a background worker offers it.
-- One rider per order: partial unique index on live offers, plus `rider_id IS NULL` on accept.
-- Capacity: `load = load + 1 WHERE load < capacity`, released only when a live offer closes.
-- Late accept: the update requires `PENDING` and not expired, otherwise 409.
-- Locations: Redis only (GEOADD and last-seen); silent riders are skipped after 60 s.
-- Tracking: SSE at `GET /api/orders/:id/track` (Bearer header or `?token=`).
-- Webhook: HMAC over the raw body, 300 s window, unique event id (repeats return `{"duplicate": true}`).
+## AI usage log
+| Date | Tool | What it did |
+|---|---|---|
+| 25-27 Dec | Claude | Debugging: test failure, deployment, Gemini errors |
 
-## Cancellation
-Customer: while `PLACED`. Restaurant: `PLACED` or `ACCEPTED`. Admin: any time before pickup.
 
-## Limits
-Run one app instance: SQLite is local. To scale, move to Postgres, run workers separately and split Redis GEO keys by zone.
+My part: created the repo, deployed on Render with Redis, configured the environment and ran the live checks.
