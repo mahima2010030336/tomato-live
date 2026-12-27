@@ -1,121 +1,84 @@
-
-
-<!DOCTYPE html>
-<html class="writer-html5" lang="python" data-content_root="./">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to sampling&#39;s documentation! &mdash; sampling 1.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
-
-  
-      <script src="_static/jquery.js?v=5d32c60e"></script>
-      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=61cf8be8"></script>
-      <script src="_static/doctools.js?v=9a2dae69"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="example module" href="example.html" /> 
-</head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
-
-          
-          
-          <a href="#" class="icon icon-home">
-            sampling
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
-</div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="example.html">example module</a></li>
-</ul>
-
-        </div>
-      </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">sampling</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Welcome to sampling's documentation!</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="welcome-to-sampling-s-documentation">
-<h1>Welcome to sampling's documentation!<a class="headerlink" href="#welcome-to-sampling-s-documentation" title="Link to this heading"></a></h1>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="example.html">example module</a></li>
-</ul>
-</div>
-</section>
-<section id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
-<ul class="simple">
-<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
-<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
-<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
-</ul>
-</section>
-
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="example.html" class="btn btn-neutral float-right" title="example module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright 2025, sampling.</p>
-  </div>
-
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
-
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
-
-</body>
-</html>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tomato Live demo</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:560px;margin:auto;padding:16px}
+h1{color:#d63b2f}button,input{font:inherit;padding:10px;margin:4px 0;width:100%;box-sizing:border-box}
+button{background:#d63b2f;color:#fff;border:0;border-radius:6px}button:disabled{opacity:.4}
+pre{background:#8882;padding:10px;white-space:pre-wrap;border-radius:6px}
+</style>
+<h1>Tomato Live</h1>
+<p>Demo of one order, from payment to delivery. <a href="/docs">API docs</a></p>
+<input id="secret" type="password" placeholder="Webhook secret (to sign the mock payment)">
+<button id="go">Place and deliver a demo order</button>
+<h3>Live tracking</h3><pre id="live">Not started</pre>
+<h3>Support</h3><button id="ask" disabled>Where is my order?</button><pre id="reply"></pre>
+<h3>Steps</h3><pre id="log"></pre>
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(f => setTimeout(f, ms));
+const say = t => $("log").textContent += t + "\n";
+let customer, orderId, stream;
+async function api(path, body, who, headers = {}) {
+  if (who) headers.Authorization = "Bearer " + who.token;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(path, {method: body === undefined ? "GET" : "POST", headers,
+    body: typeof body === "string" ? body : JSON.stringify(body)});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error ? data.error.message : res.status);
+  return data;
+}
+async function sign(text) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode($("secret").value),
+    {name: "HMAC", hash: "SHA-256"}, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(text));
+  return [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function run() {
+  if (!$("secret").value) return say("Enter the webhook secret first.");
+  $("go").disabled = true; $("log").textContent = "";
+  let timer;
+  try {
+    // a random area, so riders from other test runs are not picked
+    const near = {lat: 10 + Math.random() * 15, lng: 73 + Math.random() * 10};
+    const a = await api("/api/eval/actors", {riders: 1, restaurants: 1, customers: 1, near});
+    const rider = a.riders[0], shop = a.restaurants[0];
+    customer = a.customers[0];
+    const ping = () => api(`/api/riders/${rider.id}/location`,
+      {lat: near.lat + Math.random() * .004, lng: near.lng + Math.random() * .004}, rider).catch(() => {});
+    await ping(); timer = setInterval(ping, 3000);
+    const order = await api("/api/orders", {restaurant_id: shop.id, total: 250}, customer,
+      {"Idempotency-Key": crypto.randomUUID()});
+    orderId = order.id; say("Order placed"); $("ask").disabled = false;
+    if (stream) stream.close();
+    stream = new EventSource(`/api/orders/${orderId}/track?token=${customer.token}`);
+    stream.addEventListener("update", e => {
+      const d = JSON.parse(e.data);
+      $("live").textContent = `Status: ${d.status}\nETA: ${d.eta_seconds == null ? "-" : Math.ceil(d.eta_seconds / 60) + " min"}\nRider: ${d.rider ? d.rider.lat.toFixed(5) + ", " + d.rider.lng.toFixed(5) : "not assigned"}`;
+      if (["DELIVERED", "CANCELLED"].includes(d.status)) stream.close();
+    });
+    const raw = JSON.stringify({id: crypto.randomUUID(), type: "payment.succeeded", data: {order_id: orderId, amount: 250}});
+    const t = Math.floor(Date.now() / 1000);
+    await api("/api/payments/webhook", raw, null, {"X-Signature": `t=${t},v1=${await sign(t + "." + raw)}`});
+    say("Payment verified");
+    const move = async (status, who) => { await wait(3000); await api(`/api/orders/${orderId}/status`, {status}, who); say(status); };
+    await move("ACCEPTED", shop); await move("READY", shop);
+    let offer;
+    for (let i = 0; i < 20 && !offer; i++) {
+      await wait(500);
+      offer = (await api(`/api/riders/${rider.id}/offers`, undefined, rider)).offers[0];
+    }
+    if (!offer) throw new Error("no offer received");
+    await api(`/api/riders/${rider.id}/offers/${offer.offer_id}/accept`, {}, rider);
+    say("Rider accepted");
+    await move("PICKED_UP", rider); await wait(5000); await move("DELIVERED", rider);
+  } catch (e) { say("Error: " + e.message); }
+  clearInterval(timer); $("go").disabled = false;
+}
+$("go").onclick = run;
+$("ask").onclick = async () => {
+  try {
+    const r = await api("/api/support/ask", {question: "Where is my order?", order_id: orderId}, customer);
+    $("reply").textContent = r.answer;
+  } catch (e) { $("reply").textContent = e.message; }
+};
+</script>
