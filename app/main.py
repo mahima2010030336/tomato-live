@@ -276,3 +276,9 @@ async def ask(b: Ask, u=Depends(need("customer"))):
 async def delays(u=Depends(need("admin"))):
     rows = db.execute("SELECT * FROM orders WHERE status NOT IN ('DELIVERED','CANCELLED')")
     return {"orders": [{"order_id": o["id"], "status": o["status"], "reason": support.delay_reason(o)} for o in rows]}
+
+from fastapi.responses import FileResponse
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "index.html"))
