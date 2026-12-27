@@ -16,7 +16,7 @@ FastAPI, SQLite (WAL) for durable state, Redis for GEO, the dispatch queue and r
 | JWT_SECRET | long random string (required in production) |
 | REDIS_URL | real Redis; without it an in-process fake is used |
 | ADMIN_KEY | needed to register an admin |
-| ANTHROPIC_API_KEY | optional; without it support answers come from rules |
+| GEMINI_API_KEY | optional; without it support answers come from rules |
 | DB_PATH, RADIUS_KM | optional |
 
 ## Design
